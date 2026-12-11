@@ -188,16 +188,13 @@ void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col)
         cout << "This cell is not flagged!" << endl;
     }
 }
-void SaveGameState(
-    stack<GameState>& undoStack,
-    const vector<vector<char>>& visibleBoard,
-    int revealedCells
-)
+void SaveGameState(stack<GameState>& undoStack, const vector<vector<char>>& visibleBoard, int revealedCells, int lives)
 {
     GameState state;
 
     state.visibleBoard = visibleBoard;
     state.revealedCells = revealedCells;
+    state.lives = lives;
 
     undoStack.push(state);
 }
