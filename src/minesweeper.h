@@ -1,12 +1,21 @@
 #include<iostream>
 #include<vector>
 #include<queue>
+#include<stack>
 
 using namespace std;
 
 const int ROWS = 9;
 const int COLS = 9;
 const int MINES = 10;
+
+struct GameState
+{
+    vector<vector<char>> visibleBoard;
+    int revealedCells;
+};
+
+void SaveGameState(stack<GameState>& undoStack, const vector<vector<char>>& visibleBoard, int revealedCells);
 
 vector<vector<char>> CreateBoard();
 
@@ -21,3 +30,6 @@ void RevealZeros(vector<vector<char>>& visibleBoard,
                  int startRow,
                  int startCol,
                  int& revealedCells);
+void FlagCell(vector<vector<char>> & visibleBoard, int row, int col);
+
+void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col);

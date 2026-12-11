@@ -45,7 +45,16 @@ void RevealZeros(vector<vector<char>> & visibleBoard, const vector<vector<int>> 
 
         if(visibleBoard[row][col] == '#')
         {
-            visibleBoard[row][col] = '0' + mineCount[row][col];
+            if(mineCount[row][col] == 0)
+            {
+                visibleBoard[row][col] = '.';
+            }
+            else
+            {
+                visibleBoard[row][col] =
+                    '0' + mineCount[row][col];
+            }
+
             revealedCells++;
         }
         for(int di = -1; di <= 1; di++)
@@ -59,17 +68,65 @@ void RevealZeros(vector<vector<char>> & visibleBoard, const vector<vector<int>> 
                 {
                     if(visibleBoard[newRow][newCol] == '#')
                     {
-                       
-                        visibleBoard[newRow][newCol] = '0' + mineCount[newRow][newCol];
-                        revealedCells++;
                         if(mineCount[newRow][newCol] == 0)
                         {
-                             q.push({newRow, newCol});
+                            visibleBoard[newRow][newCol] = '.';
+
+                            revealedCells++;
+
+                            q.push({newRow, newCol});
+                        }
+                        else
+                        {
+                            visibleBoard[newRow][newCol] =
+                                '0' + mineCount[newRow][newCol];
+
+                            revealedCells++;
                         }
                     }
                 }
-
             }
         }
     }
+}
+void FlagCell(vector<vector<char>> & visibleBoard, int row, int col)
+{
+    if(visibleBoard[row][col] == '#')
+    {
+        visibleBoard[row][col] = 'F';
+        cout << "Cell flagged!" << endl;
+    }
+    else if(visibleBoard[row][col] == 'F')
+    {
+        cout << "Cell is already flagged!" << endl;
+    }
+    else
+    {
+        cout << "You cannot flag a revealed cell!" << endl;
+    }
+}
+void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col)
+{
+    if(visibleBoard[row][col] == 'F')
+    {
+        visibleBoard[row][col] = '#';
+        cout << "Cell unflagged!" << endl;
+    }
+    else
+    {
+        cout << "This cell is not flagged!" << endl;
+    }
+}
+void SaveGameState(
+    stack<GameState>& undoStack,
+    const vector<vector<char>>& visibleBoard,
+    int revealedCells
+)
+{
+    GameState state;
+
+    state.visibleBoard = visibleBoard;
+    state.revealedCells = revealedCells;
+
+    undoStack.push(state);
 }
