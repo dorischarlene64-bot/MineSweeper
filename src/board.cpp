@@ -169,23 +169,12 @@ void FlagCell(vector<vector<char>> & visibleBoard, int row, int col)
     }
     else if(visibleBoard[row][col] == 'F')
     {
-        cout << "Cell is already flagged!" << endl;
-    }
-    else
-    {
-        cout << "You cannot flag a revealed cell!" << endl;
-    }
-}
-void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col)
-{
-    if(visibleBoard[row][col] == 'F')
-    {
         visibleBoard[row][col] = '#';
         cout << "Cell unflagged!" << endl;
     }
     else
     {
-        cout << "This cell is not flagged!" << endl;
+        cout << "You cannot flag a revealed cell!" << endl;
     }
 }
 void SaveGameState(stack<GameState>& undoStack, const vector<vector<char>>& visibleBoard, int revealedCells, int lives)
