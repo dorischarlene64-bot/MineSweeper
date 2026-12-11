@@ -14,9 +14,10 @@ struct GameState
 {
     vector<vector<char>> visibleBoard;
     int revealedCells;
+    int lives;
 };
 
-void SaveGameState(stack<GameState>& undoStack, const vector<vector<char>>& visibleBoard, int revealedCells);
+void SaveGameState(stack<GameState>& undoStack, const vector<vector<char>>& visibleBoard, int revealedCells, int lives);
 
 vector<vector<char>> CreateBoard();
 
@@ -29,5 +30,4 @@ vector<vector<int>> CalculateAdjacentMines(const vector<vector<char>> & board);
 void RevealZeros(vector<vector<char>>& visibleBoard, const vector<vector<int>>& mineCount, int startRow, int startCol, int& revealedCells);
 void RevealZerosDFS(vector<vector<char>>& visibleBoard, const vector<vector<int>>& mineCount, int startRow, int startCol, int& revealedCells);
 void FlagCell(vector<vector<char>> & visibleBoard, int row, int col);
-void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col);
 void BenchmarkCascade();
