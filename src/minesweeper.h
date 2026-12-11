@@ -2,6 +2,7 @@
 #include<vector>
 #include<queue>
 #include<stack>
+#include<chrono>
 
 using namespace std;
 
@@ -25,11 +26,8 @@ void PlaceMines(vector<vector<char>> & board);
 
 vector<vector<int>> CalculateAdjacentMines(const vector<vector<char>> & board);
 
-void RevealZeros(vector<vector<char>>& visibleBoard,
-                 const vector<vector<int>>& mineCount,
-                 int startRow,
-                 int startCol,
-                 int& revealedCells);
+void RevealZeros(vector<vector<char>>& visibleBoard, const vector<vector<int>>& mineCount, int startRow, int startCol, int& revealedCells);
+void RevealZerosDFS(vector<vector<char>>& visibleBoard, const vector<vector<int>>& mineCount, int startRow, int startCol, int& revealedCells);
 void FlagCell(vector<vector<char>> & visibleBoard, int row, int col);
-
 void UnflagCell(vector<vector<char>> & visibleBoard, int row, int col);
+void BenchmarkCascade();

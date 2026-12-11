@@ -23,7 +23,8 @@ int main()
         cout << "2. Flag" << endl;
         cout << "3. Unflag" << endl;
         cout << "4. Undo" << endl;
-        cout << "5. Quit" << endl;
+        cout << "5. Benchmark Cascade" << endl;
+        cout << "6. Quit" << endl;
         cout << "Enter choice: ";
         cin >> choice;
         if(choice == 1)
@@ -150,6 +151,10 @@ int main()
             cout << "Undos used: " << undoCount << "/3" << endl;
         }
         else if(choice == 5)
+        {
+            BenchmarkCascade();
+        }
+        else if(choice == 6)
         {
             cout << "Thanks for playing!" << endl;
 
